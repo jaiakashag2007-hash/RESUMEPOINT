@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumePoint | Smart Study Assistant</title>
+
+<style>
+:root {
+    --bg: #e5eee7;
+    --surface: #f4f7f1;
+    --sage: #dce9df;
+    --teal: #b8d8ce;
+    --blue: #dce8ed;
+    --sand: #e8dcc7;
+    --navy: #263d42;
+    --text: #30433e;
+    --muted: #687c74;
+    --green: #557c68;
+    --danger: #a65d58;
+    --border: #cbdad0;
+    --error-bg: #f9e5e1;
+    --error-border: #d98d80;
+    --error-text: #873f37;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: linear-gradient(120deg, #263d42, #385b58);
+    color: #f4f7f1;
+    padding: 30px 7%;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+header p {
+    color: #d1e2d8;
+    margin-top: 7px;
+}
+
+nav {
+    background: #d3e3d8;
+    padding: 17px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+}
+
+nav a {
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+nav a:hover {
+    color: #648f78;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 22px;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #dce9df, #c9dfd4);
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 32px;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    color: var(--navy);
+    margin-bottom: 9px;
+}
+
+.welcome p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: var(--navy);
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.tool-card {
+    padding: 23px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+}
+
+.tool-card:hover {
+    transform: translateY(-3px);
+}
+
+.task-card { background: #dce9df; }
+.timer-card { background: #cce3dc; }
+.checkpoint-card { background: #dce8ed; }
+.recovery-card { background: #e8dcc7; }
+
+.tool-icon {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f7f1;
+    border-radius: 14px;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.tool-card h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+    color: var(--navy);
+}
+
+.tool-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.panel {
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 27px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    scroll-margin-top: 85px;
+}
+
+.panel h2 {
+    color: var(--navy);
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 20px;
+}
+
+label {
+    display: block;
+    font-weight: 650;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--navy);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    background: #edf3ed;
+    color: var(--text);
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #719b85;
+    box-shadow: 0 0 0 3px #719b8520;
+}
+
+.btn {
+    background: var(--green);
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #426b57;
+}
+
+/* Custom error banner */
+.error-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-left: 5px solid var(--danger);
+    color: var(--error-text);
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin: 0 0 20px;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.error-alert .error-icon {
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+.error-alert strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.task {
+    background: #e7efe7;
+    border: 1px solid var(--border);
+    border-left: 5px solid #72977d;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 14px;
+}
+
+.task h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.task p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 7px 0;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.actions a {
+    text-decoration: none;
+    color: white;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.complete {
+    background: #59846b;
+}
+
+.delete {
+    background: var(--danger);
+}
+
+.timer-display {
+    background: linear-gradient(135deg, #263d42, #456d68);
+    color: white;
+    padding: 30px 20px;
+    border-radius: 17px;
+    text-align: center;
+}
+
+.timer-display h3 {
+    color: #d7e7dc;
+    font-size: 17px;
+}
+
+.timer-settings {
+    max-width: 500px;
+    margin: 0 auto 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    text-align: left;
+}
+
+.timer-settings label {
+    color: #e4efe8;
+}
+
+.timer-settings input {
+    background: #edf3ed;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+#time {
+    font-size: 66px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin: 20px 0;
+}
+
+.mode-buttons,
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mode-buttons {
+    margin-bottom: 22px;
+}
+
+.mode-buttons button,
+.timer-buttons button {
+    padding: 11px 19px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 650;
+}
+
+.mode-buttons button {
+    border: 1px solid #b8d8ce;
+    background: transparent;
+    color: white;
+}
+
+.mode-buttons button.active {
+    background: #dce9df;
+    color: var(--navy);
+}
+
+.start-btn {
+    background: #b8d8ce;
+    color: #263d42;
+}
+
+.pause-btn {
+    background: #e8dcc7;
+    color: #493e30;
+}
+
+.reset-btn {
+    background: #dce8ed;
+    color: #263d42;
+}
+
+.recovery-box {
+    background: linear-gradient(120deg, #dce9df, #dce8ed);
+    padding: 25px;
+    border-radius: 14px;
+    border-left: 5px solid #719b85;
+}
+
+.recovery-box h3 {
+    font-size: 23px;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.recovery-box p {
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.recovery-details {
+    background: #eaf1e9;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 16px;
+}
+
+.recovery-details p {
+    color: var(--muted);
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.empty {
+    color: var(--muted);
+    padding: 15px 0;
+}
+
+footer {
+    background: var(--navy);
+    color: #dce9df;
+    text-align: center;
+    padding: 26px;
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .tools {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .tools,
+    .form-grid,
+    .timer-settings {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    #time {
+        font-size: 48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>ResumePoint</h1>
+        <p>Your Smart Study Recovery Assistant</p>
+    </div>
+</header>
+
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#tasks">My Tasks</a>
+    <a href="#timer">Focus Timer</a>
+    <a href="#checkpoint">Study Checkpoint</a>
+    <a href="#recovery">Study Recovery</a>
+</nav>
+
+<main class="container">
+
+<section class="welcome" id="dashboard">
+    <h2>Welcome back 👋</h2>
+    <p>Stay focused. Save your progress. Resume smarter.</p>
+</section>
+
+<h2 class="section-title">Your Study Workspace</h2>
+
+<div class="tools">
+
+    <div class="tool-card task-card">
+        <div class="tool-icon">📋</div>
+        <h3>Task Management</h3>
+        <p>Organize study activities and monitor progress.</p>
+    </div>
+
+    <div class="tool-card timer-card">
+        <div class="tool-icon">⏱️</div>
+        <h3>Focus Timer</h3>
+        <p>Choose your own focus and break duration.</p>
+    </div>
+
+    <div class="tool-card checkpoint-card">
+        <div class="tool-icon">📌</div>
+        <h3>Study Checkpoint</h3>
+        <p>Record completed work and where you stopped.</p>
+    </div>
+
+    <div class="tool-card recovery-card">
+        <div class="tool-icon">🧠</div>
+        <h3>Adaptive Recovery</h3>
+        <p>Get a recovery suggestion based on your study state.</p>
+    </div>
+
+</div>
+
+<section class="panel" id="tasks">
+
+    <h2>＋ Create New Task</h2>
+
+    {% if task_form_error %}
+    <div class="error-alert" role="alert" aria-live="polite">
+        <span class="error-icon">⚠️</span>
+        <div>
+            <strong>Task Validation Error</strong>
+            {{ task_form_error }}
+        </div>
+    </div>
+    {% endif %}
+
+    <form action="{{ url_for('add_task') }}"
+          method="POST"
+          novalidate>
+
+        <div class="form-grid">
+
+            <div>
+                <label for="taskTitle">Task Title</label>
+                <input id="taskTitle"
+                       type="text"
+                       name="title"
+                       placeholder="Enter task title"
+                       maxlength="150">
+            </div>
+
+            <div>
+                <label for="taskSubject">Subject</label>
+                <input id="taskSubject"
+                       type="text"
+                       name="subject"
+                       placeholder="Enter subject"
+                       maxlength="100">
+            </div>
+
+            <div>
+                <label for="taskDeadline">Deadline</label>
+                <input id="taskDeadline"
+                       type="date"
+                       name="deadline">
+            </div>
+
+            <div>
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority" name="priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn" type="submit">Save Task</button>
+
+    </form>
+
+</section>
+
+<section class="panel" id="tasks-list">
+
+    <h2>📚 My Tasks</h2>
+
+    {% if task_error %}
+    <div class="error-alert" role="alert" aria-live="polite">
+        <span class="error-icon">⚠️</span>
+        <div>
+            <strong>Task Error</strong>
+            {{ task_error }}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if tasks %}
+
+        {% for task in tasks %}
+
+        <div class="task">
+
+            <h3>{{ task['title'] }}</h3>
+
+            <p><strong>Subject:</strong>
+                {{ task['subject'] or 'Not specified' }}</p>
+
+            <p><strong>Deadline:</strong>
+                {{ task['deadline'] or 'Not specified' }}</p>
+
+            <p><strong>Priority:</strong>
+                {{ task['priority'] or 'Not specified' }}</p>
+
+            <p><strong>Status:</strong>
+                {{ task['status'] }}</p>
+
+            <div class="actions">
+
+                {% if task['status'] != 'Completed' %}
+                <a class="complete"
+                   href="{{ url_for('complete_task', task_id=task['id']) }}">
+                    Mark Completed
+                </a>
+                {% endif %}
+
+                <a class="delete"
+                   href="{{ url_for('delete_task', task_id=task['id']) }}">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty">
+            No tasks available. Create your first study task.
+        </p>
+
+    {% endif %}
+
+</section>
+
+<section class="panel" id="timer">
+
+    <h2>⏱️ Custom Focus Timer</h2>
+
+    <div class="timer-display">
+
+        <div class="timer-settings">
+
+            <div>
+                <label for="focusMinutes">Focus Duration (minutes)</label>
+                <input id="focusMinutes"
+                       type="number"
+                       min="1"
+                       max="180"
+                       value="25">
+            </div>
+
+            <div>
+                <label for="breakMinutes">Break Duration (minutes)</label>
+                <input id="breakMinutes"
+                       type="number"
+                       min="1"
+                       max="60"
+                       value="5">
+            </div>
+
+        </div>
+
+        <div class="mode-buttons">
+
+            <button id="focusMode"
+                    class="active"
+                    type="button"
+                    onclick="setMode('focus')">
+                Focus
+            </button>
+
+            <button id="breakMode"
+                    type="button"
+                    onclick="setMode('break')">
+                Break
+            </button>
+
+        </div>
+
+        <h3 id="timerLabel">FOCUS SESSION</h3>
+
+        <div id="time">25:00</div>
+
+        <div class="timer-buttons">
+
+            <button class="start-btn"
+                    type="button"
+                    onclick="startTimer()">Start</button>
+
+            <button class="pause-btn"
+                    type="button"
+                    onclick="pauseTimer()">Pause</button>
+
+            <button class="reset-btn"
+                    type="button"
+                    onclick="resetTimer()">Reset</button>
+
+            <button class="reset-btn"
+                    type="button"
+                    onclick="applyCustomTime()">Apply Time</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="panel" id="checkpoint">
+
+    <h2>📌 Study Checkpoint</h2>
+
+    {% if checkpoint_error %}
+    <div class="error-alert" role="alert" aria-live="polite">
+        <span class="error-icon">⚠️</span>
+        <div>
+            <strong>Checkpoint Validation Error</strong>
+            {{ checkpoint_error }}
+        </div>
+    </div>
+    {% endif %}
+
+    <form action="{{ url_for('save_checkpoint') }}"
+          method="POST"
+          novalidate>
+
+        <label for="taskSelect">Select Task</label>
+
+        <select name="task_id" id="taskSelect">
+            <option value="">Choose a study task</option>
+
+            {% for task in tasks %}
+                {% if task['status'] != 'Completed' %}
+                <option value="{{ task['id'] }}">
+                    {{ task['title'] }}
+                </option>
+                {% endif %}
+            {% endfor %}
+
+        </select>
+
+        <label for="completedWork">What have you completed?</label>
+
+        <textarea id="completedWork"
+                  name="what_completed"
+                  placeholder="Example: Completed Exercise 1"
+                  maxlength="1000"></textarea>
+
+        <label for="stoppedPoint">Where did you stop?</label>
+
+        <textarea id="stoppedPoint"
+                  name="where_stopped"
+                  placeholder="Example: Stopped at Exercise 2"
+                  maxlength="1000"></textarea>
+
+        <label for="nextAction">What is your next action?</label>
+
+        <textarea id="nextAction"
+                  name="next_action"
+                  placeholder="Example: Continue Exercise 3"
+                  maxlength="1000"></textarea>
+
+        <div class="form-grid">
+
+            <div>
+                <label for="complexity">Task Complexity</label>
+
+                <select name="complexity" id="complexity">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="confidence">Recall Confidence</label>
+
+                <select name="recall_confidence" id="confidence">
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+
+        </div>
+
+        <label for="interruption">Interruption Duration (minutes)</label>
+
+        <input type="number"
+               id="interruption"
+               name="interruption_minutes"
+               min="1"
+               max="1440"
+               placeholder="Example: 45">
+
+        <button class="btn" type="submit">
+            Save Checkpoint & Recover
+        </button>
+
+    </form>
+
+</section>
+
+<section class="panel" id="recovery">
+
+    <h2>🧠 Adaptive Study Recovery</h2>
+
+    {% if recovery and checkpoint %}
+
+        <div class="recovery-box">
+
+            <h3>{{ recovery.mode }}</h3>
+            <p>{{ recovery.message }}</p>
+
+        </div>
+
+        <div class="recovery-details">
+
+            <p><strong>Task:</strong> {{ checkpoint['title'] }}</p>
+
+            <p><strong>Completed:</strong>
+                {{ checkpoint['what_completed'] }}</p>
+
+            <p><strong>Stopped at:</strong>
+                {{ checkpoint['where_stopped'] }}</p>
+
+            <p><strong>Next action:</strong>
+                {{ checkpoint['next_action'] }}</p>
+
+            <p><strong>Task complexity:</strong>
+                {{ checkpoint['complexity'] }}</p>
+
+            <p><strong>Recall confidence:</strong>
+                {{ checkpoint['recall_confidence'] }}</p>
+
+            <p><strong>Interruption:</strong>
+                {{ checkpoint['interruption_minutes'] }} minutes</p>
+
+        </div>
+
+    {% else %}
+
+        <p class="empty">
+            Your recovery recommendation will appear here after saving a checkpoint.
+        </p>
+
+    {% endif %}
+
+</section>
+
+</main>
+
+<footer>
+    ResumePoint | Smart Study Recovery Assistant
+</footer>
+
+<script>
+
+let duration = 25 * 60;
+let remaining = duration;
+let timerInterval = null;
+let running = false;
+let currentMode = "focus";
+
+function getSelectedDuration(mode) {
+
+    const inputId = mode === "focus"
+        ? "focusMinutes"
+        : "breakMinutes";
+
+    const input = document.getElementById(inputId);
+    const minutes = Number(input.value);
+    const max = mode === "focus" ? 180 : 60;
+
+    if (
+        !Number.isInteger(minutes) ||
+        minutes < 1 ||
+        minutes > max
+    ) {
+        alert(
+            "Enter a valid duration between 1 and " +
+            max + " minutes."
+        );
+
+        input.focus();
+        return null;
+    }
+
+    return minutes * 60;
+}
+
+function updateDisplay() {
+
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+
+    document.getElementById("time").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+}
+
+function setMode(mode) {
+
+    pauseTimer();
+
+    const selectedDuration = getSelectedDuration(mode);
+
+    if (selectedDuration === null) return;
+
+    currentMode = mode;
+    duration = selectedDuration;
+    remaining = duration;
+
+    document.getElementById("timerLabel").textContent =
+        mode === "focus" ? "FOCUS SESSION" : "BREAK SESSION";
+
+    document.getElementById("focusMode").classList.toggle(
+        "active", mode === "focus"
+    );
+
+    document.getElementById("breakMode").classList.toggle(
+        "active", mode === "break"
+    );
+
+    updateDisplay();
+
+}
+
+function applyCustomTime() {
+
+    pauseTimer();
+
+    const selectedDuration = getSelectedDuration(currentMode);
+
+    if (selectedDuration === null) return;
+
+    duration = selectedDuration;
+    remaining = duration;
+
+    updateDisplay();
+
+}
+
+function startTimer() {
+
+    if (running) return;
+
+    if (remaining <= 0) {
+        remaining = duration;
+        updateDisplay();
+    }
+
+    running = true;
+
+    timerInterval = setInterval(function() {
+
+        if (remaining > 0) {
+
+            remaining--;
+            updateDisplay();
+
+        } else {
+
+            pauseTimer();
+
+            alert(
+                currentMode === "focus"
+                ? "Focus session completed! Take a break."
+                : "Break completed! Ready to focus?"
+            );
+
+        }
+
+    }, 1000);
+
+}
+
+function pauseTimer() {
+
+    clearInterval(timerInterval);
+    running = false;
+
+}
+
+function resetTimer() {
+
+    pauseTimer();
+    remaining = duration;
+    updateDisplay();
+
+}
+
+updateDisplay();
+
+/* Scroll to the section containing the custom error */
+{% if task_form_error %}
+document.getElementById("tasks").scrollIntoView();
+{% elif task_error %}
+document.getElementById("tasks-list").scrollIntoView();
+{% elif checkpoint_error %}
+document.getElementById("checkpoint").scrollIntoView();
+{% endif %}
+
+</script>
+
+</body>
+</html>

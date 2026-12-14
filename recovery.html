@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumePoint - Study Recovery</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        .mode {
+            background: #dbeafe;
+            padding: 18px;
+            border-radius: 8px;
+            color: #1e40af;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        .section h3 {
+            color: #334155;
+        }
+
+        .section p {
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Your Study Recovery Plan</h1>
+
+    <div class="mode">
+        {{ recovery.mode }}
+    </div>
+
+    <div class="section">
+        <h3>Recommended Action</h3>
+        <p>{{ recovery.message }}</p>
+    </div>
+
+    <div class="section">
+        <h3>What You Completed</h3>
+        <p>{{ checkpoint.what_completed }}</p>
+    </div>
+
+    <div class="section">
+        <h3>Where You Stopped</h3>
+        <p>{{ checkpoint.where_stopped }}</p>
+    </div>
+
+    <div class="section">
+        <h3>Your Next Action</h3>
+        <p>{{ checkpoint.next_action }}</p>
+    </div>
+
+    <a href="{{ url_for('index') }}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

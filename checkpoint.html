@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumePoint - Study Checkpoint</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #1e293b;
+            text-align: center;
+        }
+
+        p {
+            color: #64748b;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Study Checkpoint</h1>
+    <p>Save your study progress before taking a break.</p>
+
+    <form action="{{ url_for('save_checkpoint') }}" method="POST">
+
+        <label>Task</label>
+        <select name="task_id" required>
+            <option value="">Select your task</option>
+            {% for task in tasks %}
+            <option value="{{ task['id'] }}">
+                {{ task['title'] }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>What have you completed?</label>
+        <textarea name="what_completed"
+                  placeholder="Describe what you completed..."
+                  required></textarea>
+
+        <label>Where did you stop?</label>
+        <textarea name="where_stopped"
+                  placeholder="Describe where you stopped..."
+                  required></textarea>
+
+        <label>What is your next action?</label>
+        <textarea name="next_action"
+                  placeholder="What will you do when you return?"
+                  required></textarea>
+
+        <label>Task Complexity</label>
+        <select name="complexity" required>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+
+        <label>Recall Confidence</label>
+        <select name="recall_confidence" required>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+        </select>
+
+        <label>Expected Interruption Duration (minutes)</label>
+        <input type="number" name="interruption_minutes"
+               min="1" placeholder="Example: 15" required>
+
+        <button type="submit">Save Checkpoint</button>
+
+    </form>
+
+    <a href="{{ url_for('index') }}" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumePoint - Error</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #e5eee7;
+            color: #263d42;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .error-card {
+            background: #f4f7f1;
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+            border-radius: 18px;
+            border: 1px solid #cbdad0;
+            box-shadow: 0 8px 25px rgba(38,61,66,0.08);
+        }
+
+        .error-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .error-code {
+            color: #719b85;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #687c74;
+            line-height: 1.6;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #557c68;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        a:hover {
+            background: #426b57;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="error-card">
+
+    <div class="error-icon">⚠️</div>
+
+    <h1>{{ error_title }}</h1>
+
+    <div class="error-code">
+        Error Code: {{ error_code }}
+    </div>
+
+    <p>{{ error_message }}</p>
+
+    <a href="{{ url_for('index') }}">Return to Dashboard</a>
+
+</div>
+
+</body>
+</html>

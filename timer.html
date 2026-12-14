@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumePoint - Focus Timer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5fb;
+            text-align: center;
+            padding: 40px 20px;
+            color: #252b40;
+        }
+
+        .timer-card {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        h1 {
+            color: #344cc0;
+        }
+
+        #display {
+            font-size: 65px;
+            font-weight: bold;
+            margin: 30px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 6px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            background: #344cc0;
+            color: white;
+        }
+
+        .break {
+            background: #159b62;
+        }
+
+        a {
+            color: #344cc0;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>ResumePoint</h1>
+
+    <div class="timer-card">
+
+        <h2>Focus Timer</h2>
+
+        <p>Stay focused. Complete your work.</p>
+
+        <div id="display">25:00</div>
+
+        <button onclick="startTimer()">Start</button>
+
+        <button onclick="pauseTimer()">Pause</button>
+
+        <button onclick="resetTimer()">Reset</button>
+
+        <hr>
+
+        <h3>Choose Session</h3>
+
+        <button onclick="setTime(25)" class="break">
+            Focus - 25 Minutes
+        </button>
+
+        <button onclick="setTime(5)" class="break">
+            Break - 5 Minutes
+        </button>
+
+        <p id="message">Ready to focus?</p>
+
+        <br>
+
+        <a href="/">Back to Dashboard</a>
+
+    </div>
+
+    <script>
+        let totalSeconds = 25 * 60;
+        let timer = null;
+
+        function updateDisplay() {
+            let minutes = Math.floor(totalSeconds / 60);
+            let seconds = totalSeconds % 60;
+
+            document.getElementById("display").textContent =
+                String(minutes).padStart(2, "0") + ":" +
+                String(seconds).padStart(2, "0");
+        }
+
+        function startTimer() {
+            if (timer !== null) return;
+
+            document.getElementById("message").textContent =
+                "Focus session in progress!";
+
+            timer = setInterval(function () {
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                    updateDisplay();
+                } else {
+                    clearInterval(timer);
+                    timer = null;
+
+                    document.getElementById("message").textContent =
+                        "Session completed! Great work.";
+
+                    alert("Timer completed!");
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timer);
+            timer = null;
+
+            document.getElementById("message").textContent =
+                "Timer paused.";
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timer = null;
+            totalSeconds = 25 * 60;
+
+            updateDisplay();
+
+            document.getElementById("message").textContent =
+                "Timer reset.";
+        }
+
+        function setTime(minutes) {
+            clearInterval(timer);
+            timer = null;
+            totalSeconds = minutes * 60;
+
+            updateDisplay();
+
+            document.getElementById("message").textContent =
+                minutes === 25 ? "Focus session ready." : "Break session ready.";
+        }
+
+        updateDisplay();
+    </script>
+
+</body>
+</html>
